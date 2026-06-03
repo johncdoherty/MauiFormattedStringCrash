@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiFormattedStringCrash.MainPage"
+             Title="FormattedString Android Repro">
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+        <Label Grid.Row="0"
+               Text="Use the buttons below to compare a working FormattedText configuration with the crashing one. The unsafe button applies FormattedText + MaxLines + TailTruncation only after you click it."
+               LineBreakMode="WordWrap" />
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="10">
+                <HorizontalStackLayout Spacing="10">
+                    <Button Text="Show safe version"
+                            Clicked="OnShowSafeClicked" />
+                    <Button Text="Trigger unsafe version"
+                            Clicked="OnTriggerUnsafeClicked" />
+                    <Button Text="Clear"
+                            Clicked="OnClearClicked" />
+                </HorizontalStackLayout>
+
+                <Label x:Name="StatusLabel"
+                       Text="Ready. Nothing is rendered into the repro labels until you click a button."
+                       LineBreakMode="WordWrap" />
+
+                <Border StrokeThickness="1" Stroke="#808080" Padding="12">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Safe version" FontAttributes="Bold" FontSize="20" />
+
+                        <Label x:Name="SafeLabel"
+                               HeightRequest="88"
+                               LineBreakMode="WordWrap"
+                               TextColor="White"
+                               BackgroundColor="#2d4f3a" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border StrokeThickness="1" Stroke="#808080" Padding="12">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Unsafe version" FontAttributes="Bold" FontSize="20" />
+
+                        <Label x:Name="CrashyLabel"
+                               MaxLines="4"
+                               LineBreakMode="TailTruncation"
+                               TextColor="White"
+                               BackgroundColor="#1f2e3d" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

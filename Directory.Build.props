@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <NETTarget>net10.0</NETTarget>
+    <NETAndroidTarget>$(NETTarget)-android</NETAndroidTarget>
+    <MauiVersion>10.0.70</MauiVersion>
+  </PropertyGroup>
+</Project>
